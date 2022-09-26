@@ -2,15 +2,15 @@
 
 ### Add and Turn on DHCP ###
 
-Start by creating or adding a **server** to your packet tracer environment. 
+_i_. Start by creating or adding a **server** to your packet tracer environment. 
 
-Click on that server, and under the _"services"_ tab find the DHCP service. 
+_ii_. Click on that server, and under the _"services"_ tab find the DHCP service. 
 
-Enable the service by switching it from off to on in the upper right and corner. It would be wise to name this server DHCP Server.  
+_iii_. Enable the service by switching it from off to on in the upper right and corner. It would be wise to name this server DHCP Server.  
 
 ## Server Pool ##
 
-The table down below with "serverpool" is where we will create a pool for each VLAN and enter the correct information for each
+_i_. The table down below with "serverpool" is where we will create a pool for each VLAN and enter the correct information for each
 
 ### Editing the Server Pool ###
 
@@ -26,27 +26,27 @@ The table down below with "serverpool" is where we will create a pool for each V
 
 **IMPORTANT:** Click the add button NOT the save button. 
 
-**Do the above steps for every VLAN in the network.** 
+_i_. **Do the above steps for every VLAN in the network.** 
 
 ## TEST ##
 
-You should be able to test DHCP by connecting a PC directly to the core switch on VLAN 1 (is will be vlan 1 by default). 
+_i_. You should be able to test DHCP by connecting a PC directly to the core switch on VLAN 1 (is will be vlan 1 by default). 
 
-The PC should be able to receive an IP from DHCP VLAN 1, so it should be the IP range of the address you set as VLAN 1. 
+_ii_. The PC should be able to receive an IP from DHCP VLAN 1, so it should be the IP range of the address you set as VLAN 1. 
 
 ## Configure Relay ##
 
-**We need to tell the router what the IP address of our DHCP server is so it can forward the VLAN addresses.** 
+_i_. **We need to tell the router what the IP address of our DHCP server is so it can forward the VLAN addresses.** 
 
-On **every switch/router**, go into the **CLI** for **every VLAN** in that zone. config:```interface vlan 1```
+_ii_. On **every switch/router**, go into the **CLI** for **every VLAN** in that zone. config:```interface vlan 1```
 
 ### IP Helper Address ###
 
-Use **ip helper-address** to provide the DHCP server address. ```ip helper-address x.x.x.x```
+_i_. Use **ip helper-address** to provide the DHCP server address. ```ip helper-address x.x.x.x```
 
-Remember to do this command **for each VLAN** so after running IP Helper, use ```exit``` then ```interface vlan x``` to switch vlans!!!
+_ii_. Remember to do this command **for each VLAN** so after running IP Helper, use ```exit``` then ```interface vlan x``` to switch vlans!!!
 
-Devices in each VLAN range should now get appropriate DHCP address, and should be able to ping corresponding subnets. 
+  _iii_. Devices in each VLAN range should now get appropriate DHCP address, and should be able to ping corresponding subnets. 
 
 
 
