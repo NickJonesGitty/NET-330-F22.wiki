@@ -1,4 +1,4 @@
-## Work through a real switch and connect knowledge from CISO Packet Tracer to a physical switch ##
+## Connect knowledge from CISO Packet Tracer to a physical switch ##
 
 **Console into Catalyst Switch using Putty**
 
