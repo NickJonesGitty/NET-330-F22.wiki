@@ -1,4 +1,6 @@
-## Configuring DHCP Server ##
+# Configuring DHCP Server #
+
+### Add and Turn on DHCP ###
 
 Start by creating or adding a **server** to your packet tracer environment. 
 
@@ -6,17 +8,23 @@ Click on that server, and under the _"services"_ tab find the DHCP service.
 
 Enable the service by switching it from off to on in the upper right and corner. It would be wise to name this server DHCP Server.  
 
-### Server Pool ###
+## Server Pool ##
 
-The table down below with "serverpool" is where we will create a pool for each VLAN and enter the correct information for each: 
+The table down below with "serverpool" is where we will create a pool for each VLAN and enter the correct information for each
 
-- Leave serverpool as it is, that is the default VLAN 1 and cannot be changed 
+### Editing the Server Pool ###
 
-- Enter a VLAN name as in the space provided. 
+- Leave serverpool as it is, that is the default VLAN 1 and _**cannot be changed**_ 
 
-- Also enter the VLAN default gateway, and an address in which you want being the first handed out, and the subnet of that IP address. Enter the maximum number of users as a little over the amount of users that was laid out in the network requirements (10 or 20 over). 
+- Enter one of your VLAN names in the space provided, yes put it where it says Server Pool. 
 
-- Leave TFT Server and WLC Address as 0.0.0.0  
+- Also enter the _**VLAN number**_, _**default gateway**_, an address in which you want being the_** first handed out**_, and the _**subnet of that IP address**_. 
+
+- Enter the maximum number of users as a little over the amount of users that was laid out in the network requirements **(10 or 20 over)**. 
+
+- Leave TFT Server and WLC Address as 0.0.0.0 
+
+**IMPORTANT:** Click the add button NOT the save button. 
 
 **Do the above steps for every VLAN in the network.** 
 
