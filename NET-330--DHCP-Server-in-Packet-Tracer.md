@@ -40,9 +40,11 @@ The PC should be able to receive an IP from DHCP VLAN 1, so it should be the IP 
 
 On **every switch/router**, go into the **CLI** for **every VLAN** in that zone. config:```interface vlan 1```
 
+### IP Helper Address ###
+
 Use **ip helper-address** to provide the DHCP server address. ```ip helper-address x.x.x.x```
 
-Remember to do this command **for each VLAN** so use ```exit``` then ```interface vlan x``` to switch vlans!!!
+Remember to do this command **for each VLAN** so after running IP Helper, use ```exit``` then ```interface vlan x``` to switch vlans!!!
 
 Devices in each VLAN range should now get appropriate DHCP address, and should be able to ping corresponding subnets. 
 
