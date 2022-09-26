@@ -1,1 +1,43 @@
-tesrt test
+## Configuring DHCP Server ##
+
+Start by creating or adding a **server** to your packet tracer environment. 
+
+Click on that server, and under the _"services"_ tab find the DHCP service. 
+
+Enable the service by switching it from off to on in the upper right and corner. It would be wise to name this server DHCP Server.  
+
+### Server Pool ###
+
+The table down below with "serverpool" is where we will create a pool for each VLAN and enter the correct information for each: 
+
+- Leave serverpool as it is, that is the default VLAN 1 and cannot be changed 
+
+- Enter a VLAN name as in the space provided. 
+
+- Also enter the VLAN default gateway, and an address in which you want being the first handed out, and the subnet of that IP address. Enter the maximum number of users as a little over the amount of users that was laid out in the network requirements (10 or 20 over). 
+
+- Leave TFT Server and WLC Address as 0.0.0.0  
+
+**Do the above steps for every VLAN in the network.** 
+
+## TEST ##
+
+You should be able to test DHCP by connecting a PC directly to the core switch on VLAN 1 (is will be vlan 1 by default). 
+
+The PC should be able to receive an IP from DHCP VLAN 1, so it should be the IP range of the address you set as VLAN 1. 
+
+## Configure Relay ##
+
+**We need to tell the router what the IP address of our DHCP server is so it can forward the VLAN addresses.** 
+
+On **every switch/router**, go into the **CLI** for **every VLAN** in that zone. config:```interface vlan 1```
+
+Use **ip helper-address** to provide the DHCP server address. ```ip helper-address x.x.x.x```
+
+Remember to do this command **for each VLAN** so use ```exit``` then ```interface vlan x``` to switch vlans!!!
+
+Devices in each VLAN range should now get appropriate DHCP address, and should be able to ping corresponding subnets. 
+
+
+
+
